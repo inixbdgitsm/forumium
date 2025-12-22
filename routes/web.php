@@ -19,10 +19,11 @@ use App\Http\Controllers\SSOController;
 | contains the "web" middleware group. Now create something great!
 |
 */
-
-Route::view('/', 'home')
+Route::middleware(['sso.only'])->group(function () {
+    Route::view('/', 'home')
     ->name('home');
 
+});
 // routes/web.php
 Route::get('/sso/login', [SSOController::class, 'login'])
     ->middleware('web');
