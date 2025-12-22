@@ -31,6 +31,7 @@ class User extends Authenticatable implements MustVerifyEmail, CanResetPassword,
         'bio',
         'is_email_visible',
         'picture',
+        'email_verified_at',
         'total_points'
     ];
 
@@ -44,14 +45,7 @@ class User extends Authenticatable implements MustVerifyEmail, CanResetPassword,
         'remember_token',
     ];
 
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'email_verified_at' => 'datetime',
-    ];
+    
 
     public static function boot()
     {

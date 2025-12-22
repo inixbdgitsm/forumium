@@ -10,6 +10,7 @@
             </div>
             <div class="flex flex-col lg:w-5/6 w-full">
                 <livewire:discussions />
+                
             </div>
         </div>
     </div>

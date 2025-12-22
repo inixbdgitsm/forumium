@@ -53,6 +53,12 @@ return [
         'client_id' => env('TWITTER_CLIENT_ID'),
         'client_secret' => env('TWITTER_CLIENT_SECRET'),
         'redirect' => env('TWITTER_CLIENT_CALLBACK')
-    ]
+    ],
+
+    'forumium' => [
+        'secret' => env('FORUMIUM_SSO_SECRET'),
+        'url'    => env('MAIN_APP_URL'),
+    ],
+
 
 ];

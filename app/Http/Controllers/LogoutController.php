@@ -11,9 +11,30 @@ class LogoutController extends Controller
 
     public function __invoke(): RedirectResponse
     {
-        Session::flush();
+        
+        // 1. Logout lokal Forumium
         Auth::logout();
-        return redirect()->route('home');
+        Session::invalidate();
+        Session::regenerateToken();
+
+        // 2. Generate payload logout SSO
+        $payload = base64_encode(json_encode([
+            'time' => now()->timestamp,
+        ]));
+
+        $signature = hash_hmac(
+            'sha256',
+            $payload,
+            config('services.forumium.secret')
+        );
+
+        // 3. Redirect ke Laravel utama (SSO Logout)
+        return redirect(
+            config('services.forumium.url')
+            . '/forum/logout'
+            . '?payload=' . urlencode($payload)
+            . '&signature=' . $signature
+        );
     }
 
 }

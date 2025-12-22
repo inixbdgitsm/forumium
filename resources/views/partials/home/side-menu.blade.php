@@ -1,5 +1,5 @@
 @if(
-    (auth()->user() && auth()->user()->hasVerifiedEmail()) &&
+    (auth()->user()) &&
     auth()->user()->can(Permissions::START_DISCUSSIONS->value)
 )
     <button type="button" data-modal-toggle="add-discussion-modal" class="bg-blue-500 hover:bg-blue-600 hover:cursor-pointer px-3 py-2 rounded shadow hover:shadow-lg text-white font-medium text-center">
@@ -19,3 +19,7 @@
 <div class="w-full flex flex-col gap-5">
     <x-home.tags :tag="$tag ?? null" />
 </div>
+{{-- @php
+                    dd(auth()->check(), auth()->user()); // true
+                    // auth()->user();  // user Forumium
+                @endphp --}}

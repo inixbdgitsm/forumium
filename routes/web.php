@@ -7,6 +7,7 @@ use App\Models\Discussion;
 use App\Models\Tag;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SSOController;
 
 /*
 |--------------------------------------------------------------------------
@@ -21,6 +22,13 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')
     ->name('home');
+
+// routes/web.php
+Route::get('/sso/login', [SSOController::class, 'login'])
+    ->middleware('web');
+
+Route::get('/sso/logout', [SSOController::class, 'logout']);
+
 
 Route::get('discussion/{discussion}/{slug}', function (Discussion $discussion) {
     return view('discussion', compact('discussion'));
